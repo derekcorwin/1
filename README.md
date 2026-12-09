@@ -40,3 +40,7 @@ choco install dropbox -y
 choco install office365homepremium -y
 ```
 
+
+```
+Invoke-Command -ScriptBlock { param ($url,$policyCategoryId,$installerArgs) $fileName=Split-Path -Path "$url" -Leaf; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; invoke-WebRequest -Uri "$url" -Outfile "$fileName"; Start-Process -Wait -FilePath msiexec -ArgumentList /i,$fileName,/qn,LicenseAccepted=YES,POLICY_CATEGORY_ID=$policyCategoryId,INSTALL_ARGS="$installerArgs",/L*V,installation.log ; } -ArgumentList "https://superops-wininstaller-prod.s3.us-east-2.amazonaws.com/agent/7124162056648228864/1I4JCOJDEXYPS_RIT3U0CXONWG_windows_x64.msi","-1","url=https://superops-wininstaller-prod.s3.us-east-2.amazonaws.com/agent/7124162056648228864/1I4JCOJDEXYPS_RIT3U0CXONWG_windows_x64.msi:sourceInstall=silent:technicianId=7124162061735919616"
+```
